@@ -1,0 +1,49 @@
+# 毎週土曜 9:00 JST = 土曜 0:00 UTC
+name: Weekly Osaka Events Email
+
+on:
+  schedule:
+    - cron: '0 0 * * 6'
+  workflow_dispatch:
+
+concurrency:
+  group: weekly-osaka-events
+  cancel-in-progress: false
+
+jobs:
+  send:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: weekly-osaka-events/package-lock.json
+
+      - name: Install dependencies
+        working-directory: weekly-osaka-events
+        run: |
+          npm ci
+          npx playwright install chromium --with-deps
+
+      - name: Run weekly job
+        working-directory: weekly-osaka-events
+        env:
+          GMAIL_USER: ${{ secrets.GMAIL_USER }}
+          GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
+          MAIL_TO: ${{ secrets.MAIL_TO != '' && secrets.MAIL_TO || secrets.GMAIL_USER }}
+          EVENT_OFFSET: ${{ vars.EVENT_OFFSET || '16' }}
+          EVENT_COUNT: ${{ vars.EVENT_COUNT || '6' }}
+        run: npm run run
+
+      - name: Upload preview image (manual runs / debugging)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: weekly-osaka-${{ github.run_id }}
+          path: weekly-osaka-events/output/*.png
+          if-no-files-found: ignore
+          retention-days: 7

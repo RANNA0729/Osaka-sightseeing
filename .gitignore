@@ -1,2 +1,5 @@
 output/*.html
 deploy-history.log
+weekly-osaka-events/node_modules/
+weekly-osaka-events/.env
+weekly-osaka-events/output/

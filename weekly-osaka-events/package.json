@@ -1,0 +1,18 @@
+{
+  "name": "weekly-osaka-events",
+  "version": "1.0.0",
+  "private": true,
+  "description": "大阪観光イベントを週次でHTML画像化してGmailに送信",
+  "type": "module",
+  "scripts": {
+    "run": "node src/run.mjs",
+    "preview": "node src/run.mjs --preview",
+    "install-browser": "npx playwright install chromium"
+  },
+  "dependencies": {
+    "dayjs": "^1.11.13",
+    "dotenv": "^16.4.7",
+    "nodemailer": "^6.10.0",
+    "playwright": "^1.51.0"
+  }
+}
