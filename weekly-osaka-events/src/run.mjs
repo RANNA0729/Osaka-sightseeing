@@ -68,7 +68,8 @@ async function main() {
     appPassword: pass,
     to,
     imagePath: pngPath,
-    htmlPath,
+    events,
+    generatedAt,
     eventCount: events.length,
     month: meta.month,
   });

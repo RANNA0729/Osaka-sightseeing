@@ -13,7 +13,7 @@
     ↓
 ③ Playwright（Chromium）で PNG スクリーンショット
     ↓
-④ Gmail SMTP で画像添付メール送信
+④ Gmail SMTP で送信（**クリック可能な HTML カード** + 一覧 PNG 画像）
 ```
 
 ## 前提
